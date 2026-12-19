@@ -191,11 +191,10 @@ def main(args):
             result = subprocess.run("./place_order.sh USDT-PLG20 NENG {} {} | jq '.'".format((USDT_NENG_price * (1 + spread)), (USDT_unit * 3)), shell=True)
         
         if args.NENGCHTA_POOL:
-            # NENG/CHTA pool use fixed $1 USD size and 0.05% spread
+            # NENG/CHTA pool use default $1 USD size and 0.05% spread
             # this block of placing order must be at last block of code due to the size/spread change.
-            ncUSD_unit = 1.0
+            ncUSD_unit = args.ncusd_unit
             ncspread = 0.0005
-            # trading pair USD = $10
             ncNENG_unit = round ((ncUSD_unit / float(current_prices["NENG"]["last_price"])), 4)
             ncCHTA_unit = round ((ncUSD_unit / float(current_prices["CHTA"]["last_price"])), 4)
             print("./place_order.sh NENG CHTA {} {} | jq '.'".format((NENG_CHTA_price * (1 + ncspread)), ncNENG_unit))
@@ -252,6 +251,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--usd_unit', type=float, nargs='?', default=0.05 , 
                         help='USD_unit - trading amount on USD worth, [default: 0.05]')
+    parser.add_argument('--ncusd_unit', type=float, nargs='?', default=1.0 ,
+                        help='ncUSD_unit - trading amount on USD worth for NENG/CHTA pair, [default: 1.0]')
     parser.add_argument('--base_spread', nargs='?', type=float, default=0.01 ,
                         help='base spread in fraction from mkt price [default: 0.01]')
     parser.add_argument('--USDT_POOL', nargs='?', type=bool, default=False ,
