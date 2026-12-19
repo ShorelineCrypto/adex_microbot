@@ -23,6 +23,7 @@ from helpers import (
     get_prices
 )
 
+original_print = print
 def main(args):
     global NENG_USDT_price
     global CHTA_USDT_price
@@ -63,7 +64,6 @@ def main(args):
         return original_subprocess_run(command, *popenargs, **kwargs)
 
     subprocess.run = filtered_subprocess_run
-    original_print = print
 
     def filtered_print(*values, **kwargs):
         if values and isinstance(values[0], str) and (
