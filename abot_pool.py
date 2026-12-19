@@ -191,9 +191,9 @@ def main(args):
             result = subprocess.run("./place_order.sh USDT-PLG20 NENG {} {} | jq '.'".format((USDT_NENG_price * (1 + spread)), (USDT_unit * 3)), shell=True)
         
         if args.NENGCHTA_POOL:
-            # NENG/CHTA pool use fixed $10 USD size and 0.05% spread
+            # NENG/CHTA pool use fixed $1 USD size and 0.05% spread
             # this block of placing order must be at last block of code due to the size/spread change.
-            ncUSD_unit = 10.0
+            ncUSD_unit = 1.0
             ncspread = 0.0005
             # trading pair USD = $10
             ncNENG_unit = round ((ncUSD_unit / float(current_prices["NENG"]["last_price"])), 4)
