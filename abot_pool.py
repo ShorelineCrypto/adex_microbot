@@ -39,6 +39,45 @@ from helpers import (
 )
 
 def main(args):
+    original_subprocess_run = subprocess.run
+    original_print = print
+
+    def place_command_enabled(command):
+        if not isinstance(command, str):
+            return True
+
+        fields = command.split("|", 1)[0].split()
+        if len(fields) < 3 or not fields[0].startswith("./place_"):
+            return True
+
+        pair_coins = {
+            fields[1].removesuffix("-BEP20"),
+            fields[2].removesuffix("-BEP20"),
+        }
+        selected_pair_coins = pair_coins.intersection({"NENG", "CHTA"})
+        if not selected_pair_coins:
+            return True
+        if args.coin == "both":
+            return True
+        if selected_pair_coins == {"NENG", "CHTA"}:
+            return False
+        return args.coin in selected_pair_coins
+
+    def filtered_subprocess_run(command, *popenargs, **kwargs):
+        if isinstance(command, str) and command.startswith("./place_"):
+            if not place_command_enabled(command):
+                return subprocess.CompletedProcess(command, 0)
+        return original_subprocess_run(command, *popenargs, **kwargs)
+
+    def filtered_print(*values, **kwargs):
+        if values and isinstance(values[0], str) and values[0].startswith("./place_"):
+            if not place_command_enabled(values[0]):
+                return
+        original_print(*values, **kwargs)
+
+    subprocess.run = filtered_subprocess_run
+    print = filtered_print
+
     current_prices = get_prices()
     USD_unit = args.usd_unit
     base_spread = args.base_spread
@@ -249,6 +288,8 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument('--coin', choices=('NENG', 'CHTA', 'both'), default='both',
+                        help='coin pairs to run [choices: NENG, CHTA, both; default: both]')
     parser.add_argument('--usd_unit', type=float, nargs='?', default=0.05 , 
                         help='USD_unit - trading amount on USD worth, [default: 0.05]')
     parser.add_argument('--ncusd_unit', type=float, nargs='?', default=1.0 ,
