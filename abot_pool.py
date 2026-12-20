@@ -38,9 +38,9 @@ from helpers import (
     get_prices
 )
 
+original_print = print
 def main(args):
     original_subprocess_run = subprocess.run
-    original_print = print
 
     def place_command_enabled(command):
         if not isinstance(command, str):
