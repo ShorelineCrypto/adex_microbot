@@ -23,9 +23,58 @@ from helpers import (
     get_prices
 )
 
+original_print = print
 def main(args):
     global NENG_USDT_price
     global CHTA_USDT_price
+    selected_coin = args.coin
+
+    if selected_coin == "NENG":
+        selected_coins = ("NENG", "NENG-BEP20")
+    elif selected_coin == "CHTA":
+        selected_coins = ("CHTA", "CHTA-BEP20")
+    else:
+        selected_coins = ("NENG", "NENG-BEP20", "CHTA", "CHTA-BEP20")
+
+    configured_coins = {coin.removesuffix("-BEP20") for coin in selected_coins}
+
+    def place_command_enabled(command):
+        if not isinstance(command, str):
+            return True
+        command_fields = command.split("|", 1)[0].split()
+        if len(command_fields) < 3:
+            return True
+        pair_coins = {command_fields[1].removesuffix("-BEP20"),
+                      command_fields[2].removesuffix("-BEP20")}
+        known_pair_coins = pair_coins.intersection({"NENG", "CHTA"})
+        if not known_pair_coins:
+            return True
+        if selected_coin == "both":
+            return True
+        return known_pair_coins.issubset(configured_coins) and len(known_pair_coins) == 1
+
+    original_subprocess_run = subprocess.run
+
+    def filtered_subprocess_run(command, *popenargs, **kwargs):
+        if isinstance(command, str) and (
+            "./place_order.sh " in command or "./place_fastorder.sh " in command
+        ):
+            if not place_command_enabled(command):
+                return subprocess.CompletedProcess(command, 0)
+        return original_subprocess_run(command, *popenargs, **kwargs)
+
+    subprocess.run = filtered_subprocess_run
+
+    def filtered_print(*values, **kwargs):
+        if values and isinstance(values[0], str) and (
+            "./place_order.sh " in values[0] or "./place_fastorder.sh " in values[0]
+        ):
+            if not place_command_enabled(values[0]):
+                return
+        original_print(*values, **kwargs)
+
+    print = filtered_print
+
     current_prices = get_prices()
     USD_unit = args.usd_unit
     base_spread = args.base_spread
@@ -242,7 +291,8 @@ def main(args):
     dbconn = sqlite3.connect(MM2_DB_FILE)
     cursor = dbconn.cursor()
     cursor.row_factory = sqlite3.Row
-    SELECT_SQL = f"SELECT stats_swaps.*, my_orders.type AS type FROM stats_swaps LEFT JOIN my_orders ON stats_swaps.uuid = my_orders.uuid WHERE started_at >= {cutoff_time} AND is_success = 1 AND (maker_coin in ('CHTA', 'NENG', 'CHTA-BEP20', 'NENG-BEP20') or taker_coin in ('CHTA', 'NENG', 'CHTA-BEP20', 'NENG-BEP20') )"
+    coin_sql = ", ".join("'{}'".format(coin) for coin in selected_coins)
+    SELECT_SQL = f"SELECT stats_swaps.*, my_orders.type AS type FROM stats_swaps LEFT JOIN my_orders ON stats_swaps.uuid = my_orders.uuid WHERE started_at >= {cutoff_time} AND is_success = 1 AND (maker_coin in ({coin_sql}) or taker_coin in ({coin_sql}) )"
     print(SELECT_SQL)
     rows = cursor.execute(SELECT_SQL).fetchall()
     dbconn.close()
@@ -268,7 +318,7 @@ def main(args):
 def perform_arbitrage_hedge_remainder(dbconn2,cutoff_time,current_prices,spread):
     cursor2 = dbconn2.cursor()
     cursor2.row_factory = sqlite3.Row
-    if not is_remainder_active(dbconn2,'NENG'):
+    if args.coin in ("NENG", "both") and not is_remainder_active(dbconn2,'NENG'):
         SELECT_SQL = f"SELECT coin, sum(quantity) as net FROM  net_unhedged where coin = 'NENG'"
         rows = cursor2.execute(SELECT_SQL).fetchall()
         for row in rows:
@@ -300,7 +350,7 @@ def perform_arbitrage_hedge_remainder(dbconn2,cutoff_time,current_prices,spread)
                 ## avoid bumping nonkyc.WSException Unclosed client session error, skip remainder hedge
                 ## sys.exit("exit after NENG remainder cex hedging")
  
-    if (not check_cex_session(dbconn2)) and (not is_remainder_active(dbconn2,'CHTA')):
+    if args.coin in ("CHTA", "both") and (not check_cex_session(dbconn2)) and (not is_remainder_active(dbconn2,'CHTA')):
         SELECT_SQL = f"SELECT coin, sum(quantity) as net FROM  net_unhedged where coin = 'CHTA'"
         rows = None
         rows = cursor2.execute(SELECT_SQL).fetchall()
@@ -340,6 +390,10 @@ def perform_arbitrage_hedge(dbconn2,cutoff_time,current_prices):
     rows = cursor2.execute(SELECT_SQL).fetchall()
     trade_list = []
     for row in rows:
+        if args.coin == "NENG" and row['arb_market'] != 'NENG/DOGE':
+            continue
+        if args.coin == "CHTA" and row['arb_market'] != 'CHTA/DOGE':
+            continue
         arb_price = get_arb_price(row,current_prices)
         arb_side = None
         if (row['side'] == "buy"):
@@ -617,6 +671,8 @@ def flip_side(orderside):
     
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument('--coin', choices=('NENG', 'CHTA', 'both'), default='both',
+                        help='coin pair to run [choices: NENG, CHTA, both; default: both]')
     parser.add_argument('--usd_unit', type=float, nargs='?', default=1.0 , 
                         help='USD_unit - orderbook open amount on USD worth, [default: 1.0]')
     parser.add_argument('--base_spread', nargs='?', type=float, default=0.02,
