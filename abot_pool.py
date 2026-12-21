@@ -38,7 +38,46 @@ from helpers import (
     get_prices
 )
 
+original_print = print
 def main(args):
+    original_subprocess_run = subprocess.run
+
+    def place_command_enabled(command):
+        if not isinstance(command, str):
+            return True
+
+        fields = command.split("|", 1)[0].split()
+        if len(fields) < 3 or not fields[0].startswith("./place_"):
+            return True
+
+        pair_coins = {
+            fields[1].removesuffix("-BEP20"),
+            fields[2].removesuffix("-BEP20"),
+        }
+        selected_pair_coins = pair_coins.intersection({"NENG", "CHTA"})
+        if not selected_pair_coins:
+            return True
+        if args.coin == "both":
+            return True
+        if selected_pair_coins == {"NENG", "CHTA"}:
+            return False
+        return args.coin in selected_pair_coins
+
+    def filtered_subprocess_run(command, *popenargs, **kwargs):
+        if isinstance(command, str) and command.startswith("./place_"):
+            if not place_command_enabled(command):
+                return subprocess.CompletedProcess(command, 0)
+        return original_subprocess_run(command, *popenargs, **kwargs)
+
+    def filtered_print(*values, **kwargs):
+        if values and isinstance(values[0], str) and values[0].startswith("./place_"):
+            if not place_command_enabled(values[0]):
+                return
+        original_print(*values, **kwargs)
+
+    subprocess.run = filtered_subprocess_run
+    print = filtered_print
+
     current_prices = get_prices()
     USD_unit = args.usd_unit
     base_spread = args.base_spread
@@ -191,11 +230,10 @@ def main(args):
             result = subprocess.run("./place_order.sh USDT-PLG20 NENG {} {} | jq '.'".format((USDT_NENG_price * (1 + spread)), (USDT_unit * 3)), shell=True)
         
         if args.NENGCHTA_POOL:
-            # NENG/CHTA pool use fixed $10 USD size and 0.05% spread
+            # NENG/CHTA pool use default $1 USD size and 0.05% spread
             # this block of placing order must be at last block of code due to the size/spread change.
-            ncUSD_unit = 10.0
+            ncUSD_unit = args.ncusd_unit
             ncspread = 0.0005
-            # trading pair USD = $10
             ncNENG_unit = round ((ncUSD_unit / float(current_prices["NENG"]["last_price"])), 4)
             ncCHTA_unit = round ((ncUSD_unit / float(current_prices["CHTA"]["last_price"])), 4)
             print("./place_order.sh NENG CHTA {} {} | jq '.'".format((NENG_CHTA_price * (1 + ncspread)), ncNENG_unit))
@@ -250,8 +288,12 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument('--coin', choices=('NENG', 'CHTA', 'both'), default='both',
+                        help='coin pairs to run [choices: NENG, CHTA, both; default: both]')
     parser.add_argument('--usd_unit', type=float, nargs='?', default=0.05 , 
                         help='USD_unit - trading amount on USD worth, [default: 0.05]')
+    parser.add_argument('--ncusd_unit', type=float, nargs='?', default=1.0 ,
+                        help='ncUSD_unit - trading amount on USD worth for NENG/CHTA pair, [default: 1.0]')
     parser.add_argument('--base_spread', nargs='?', type=float, default=0.01 ,
                         help='base spread in fraction from mkt price [default: 0.01]')
     parser.add_argument('--USDT_POOL', nargs='?', type=bool, default=False ,
