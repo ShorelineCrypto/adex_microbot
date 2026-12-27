@@ -7205,18 +7205,6 @@
                                     "protocol": "TCP"
                                 },
                                 {
-                                    "url": "arrr.electrum3.cipig.net:10008",
-                                    "contact": [
-                                        {
-                                            "email": "cipi@komodoplatform.com"
-                                        },
-                                        {
-                                            "discord": "cipi#4502"
-                                        }
-                                    ],
-                                    "protocol": "TCP"
-                                },
-                                {
                                     "url": "arrr.electrum1.cipig.net:20008",
                                     "protocol": "SSL",
                                     "contact": [
@@ -7241,18 +7229,6 @@
                                     ]
                                 },
                                 {
-                                    "url": "arrr.electrum3.cipig.net:20008",
-                                    "protocol": "SSL",
-                                    "contact": [
-                                        {
-                                            "email": "cipi@komodoplatform.com"
-                                        },
-                                        {
-                                            "discord": "cipi#4502"
-                                        }
-                                    ]
-                                },
-                                {
                                     "url": "arrr.electrum1.cipig.net:30008",
                                     "protocol": "WSS",
                                     "contact": [
@@ -7266,18 +7242,6 @@
                                 },
                                 {
                                     "url": "arrr.electrum2.cipig.net:30008",
-                                    "protocol": "WSS",
-                                    "contact": [
-                                        {
-                                            "email": "cipi@komodoplatform.com"
-                                        },
-                                        {
-                                            "discord": "cipi#4502"
-                                        }
-                                    ]
-                                },
-                                {
-                                    "url": "arrr.electrum3.cipig.net:30008",
                                     "protocol": "WSS",
                                     "contact": [
                                         {
@@ -8035,18 +7999,6 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum3.cipig.net:10000",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
                     "url": "electrum1.cipig.net:20000",
                     "protocol": "SSL",
                     "contact": [
@@ -8071,18 +8023,6 @@
                     ]
                 },
                 {
-                    "url": "electrum3.cipig.net:20000",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
                     "url": "electrum1.cipig.net:30000",
                     "protocol": "WSS",
                     "contact": [
@@ -8096,18 +8036,6 @@
                 },
                 {
                     "url": "electrum2.cipig.net:30000",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum3.cipig.net:30000",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -8150,18 +8078,6 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum3.cipig.net:10000",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
                     "url": "electrum1.cipig.net:20000",
                     "protocol": "SSL",
                     "contact": [
@@ -8186,18 +8102,6 @@
                     ]
                 },
                 {
-                    "url": "electrum3.cipig.net:20000",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
                     "url": "electrum1.cipig.net:30000",
                     "protocol": "WSS",
                     "contact": [
@@ -8211,18 +8115,6 @@
                 },
                 {
                     "url": "electrum2.cipig.net:30000",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum3.cipig.net:30000",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -9106,7 +8998,7 @@
             "method": "electrum",
             "servers": [
                 {
-                    "url": "electrum1.cipig.net:10061",
+                    "url": "dash.electrum1.cipig.net:10061",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -9118,7 +9010,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum2.cipig.net:10061",
+                    "url": "dash.electrum2.cipig.net:10061",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -9130,19 +9022,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum3.cipig.net:10061",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
-                    "url": "electrum1.cipig.net:20061",
+                    "url": "dash.electrum1.cipig.net:20061",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -9154,7 +9034,7 @@
                     ]
                 },
                 {
-                    "url": "electrum2.cipig.net:20061",
+                    "url": "dash.electrum2.cipig.net:20061",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -9166,19 +9046,7 @@
                     ]
                 },
                 {
-                    "url": "electrum3.cipig.net:20061",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum1.cipig.net:30061",
+                    "url": "dash.electrum1.cipig.net:30061",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -9190,19 +9058,7 @@
                     ]
                 },
                 {
-                    "url": "electrum2.cipig.net:30061",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum3.cipig.net:30061",
+                    "url": "dash.electrum2.cipig.net:30061",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -9221,7 +9077,7 @@
             "method": "electrum",
             "servers": [
                 {
-                    "url": "electrum1.cipig.net:10059",
+                    "url": "dgb.electrum1.cipig.net:10059",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -9233,7 +9089,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum2.cipig.net:10059",
+                    "url": "dgb.electrum2.cipig.net:10059",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -9245,19 +9101,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum3.cipig.net:10059",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
-                    "url": "electrum1.cipig.net:20059",
+                    "url": "dgb.electrum1.cipig.net:20059",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -9269,7 +9113,7 @@
                     ]
                 },
                 {
-                    "url": "electrum2.cipig.net:20059",
+                    "url": "dgb.electrum2.cipig.net:20059",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -9281,19 +9125,7 @@
                     ]
                 },
                 {
-                    "url": "electrum3.cipig.net:20059",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum1.cipig.net:30059",
+                    "url": "dgb.electrum1.cipig.net:30059",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -9305,19 +9137,7 @@
                     ]
                 },
                 {
-                    "url": "electrum1.cipig.net:30059",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum3.cipig.net:30059",
+                    "url": "dgb.electrum1.cipig.net:30059",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -9336,7 +9156,7 @@
             "method": "electrum",
             "servers": [
                 {
-                    "url": "electrum1.cipig.net:10059",
+                    "url": "dgb.electrum1.cipig.net:10059",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -9348,7 +9168,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum2.cipig.net:10059",
+                    "url": "dgb.electrum2.cipig.net:10059",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -9360,19 +9180,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum3.cipig.net:10059",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
-                    "url": "electrum1.cipig.net:20059",
+                    "url": "dgb.electrum1.cipig.net:20059",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -9384,7 +9192,7 @@
                     ]
                 },
                 {
-                    "url": "electrum2.cipig.net:20059",
+                    "url": "dgb.electrum2.cipig.net:20059",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -9396,19 +9204,7 @@
                     ]
                 },
                 {
-                    "url": "electrum3.cipig.net:20059",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum1.cipig.net:30059",
+                    "url": "dgb.electrum1.cipig.net:30059",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -9420,19 +9216,7 @@
                     ]
                 },
                 {
-                    "url": "electrum1.cipig.net:30059",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum3.cipig.net:30059",
+                    "url": "dgb.electrum1.cipig.net:30059",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -11635,7 +11419,7 @@
             "method": "electrum",
             "servers": [
                 {
-                    "url": "electrum1.cipig.net:10001",
+                    "url": "kmd.electrum1.cipig.net:10001",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -11647,7 +11431,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum2.cipig.net:10001",
+                    "url": "kmd.electrum2.cipig.net:10001",
                     "contact": [
                         {
                             "email": "cipi@komodoplatform.com"
@@ -11659,19 +11443,7 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "electrum3.cipig.net:10001",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
-                    "url": "electrum1.cipig.net:20001",
+                    "url": "kmd.electrum1.cipig.net:20001",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -11683,7 +11455,7 @@
                     ]
                 },
                 {
-                    "url": "electrum2.cipig.net:20001",
+                    "url": "kmd.electrum2.cipig.net:20001",
                     "protocol": "SSL",
                     "contact": [
                         {
@@ -11695,19 +11467,7 @@
                     ]
                 },
                 {
-                    "url": "electrum3.cipig.net:20001",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum1.cipig.net:30001",
+                    "url": "kmd.electrum1.cipig.net:30001",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -11719,19 +11479,7 @@
                     ]
                 },
                 {
-                    "url": "electrum2.cipig.net:30001",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "electrum3.cipig.net:30001",
+                    "url": "kmd.electrum2.cipig.net:30001",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -12082,18 +11830,6 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "ltc.electrum3.cipig.net:10063",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
                     "url": "ltc.electrum1.cipig.net:20063",
                     "protocol": "SSL",
                     "contact": [
@@ -12118,18 +11854,6 @@
                     ]
                 },
                 {
-                    "url": "ltc.electrum3.cipig.net:20063",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
                     "url": "ltc.electrum1.cipig.net:30063",
                     "protocol": "WSS",
                     "contact": [
@@ -12143,18 +11867,6 @@
                 },
                 {
                     "url": "ltc.electrum2.cipig.net:30063",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "ltc.electrum3.cipig.net:30063",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -12197,18 +11909,6 @@
                     "protocol": "TCP"
                 },
                 {
-                    "url": "ltc.electrum3.cipig.net:10063",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ],
-                    "protocol": "TCP"
-                },
-                {
                     "url": "ltc.electrum1.cipig.net:20063",
                     "protocol": "SSL",
                     "contact": [
@@ -12233,18 +11933,6 @@
                     ]
                 },
                 {
-                    "url": "ltc.electrum3.cipig.net:20063",
-                    "protocol": "SSL",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
                     "url": "ltc.electrum1.cipig.net:30063",
                     "protocol": "WSS",
                     "contact": [
@@ -12258,18 +11946,6 @@
                 },
                 {
                     "url": "ltc.electrum2.cipig.net:30063",
-                    "protocol": "WSS",
-                    "contact": [
-                        {
-                            "email": "cipi@komodoplatform.com"
-                        },
-                        {
-                            "discord": "cipi#4502"
-                        }
-                    ]
-                },
-                {
-                    "url": "ltc.electrum3.cipig.net:30063",
                     "protocol": "WSS",
                     "contact": [
                         {
@@ -13083,6 +12759,42 @@
                     "protocol": "TCP"
                 },
                 {
+                    "url": "electrum03.chainster.org:50001",
+                    "contact": [
+                        {
+                            "discord": "312541186793406465"
+                        }
+                    ],
+                    "protocol": "TCP"
+                },
+                {
+                    "url": "electrum01.chainster.org:50002",
+                    "contact": [
+                        {
+                            "discord": "312541186793406465"
+                        }
+                    ],
+                    "protocol": "SSL"
+                },
+                {
+                    "url": "electrum02.chainster.org:50002",
+                    "contact": [
+                        {
+                            "discord": "312541186793406465"
+                        }
+                    ],
+                    "protocol": "SSL"
+                },
+                {
+                    "url": "electrum03.chainster.org:50002",
+                    "contact": [
+                        {
+                            "discord": "312541186793406465"
+                        }
+                    ],
+                    "protocol": "SSL"
+                },
+                {
                     "url": "electrum01.chainster.org:50003",
                     "contact": [
                         {
@@ -13093,6 +12805,15 @@
                 },
                 {
                     "url": "electrum02.chainster.org:50003",
+                    "contact": [
+                        {
+                            "discord": "312541186793406465"
+                        }
+                    ],
+                    "protocol": "WSS"
+                },
+                {
+                    "url": "electrum03.chainster.org:50003",
                     "contact": [
                         {
                             "discord": "312541186793406465"
