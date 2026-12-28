@@ -2358,10 +2358,13 @@
             "method": "enable",
             "swap_contract_address": "0xeDc5b89Fe1f0382F9E4316069971D90a0951DB31",
             "urls": [
-                "https://bsc1.cipig.net:18655",
-                "https://bsc-dataseed2.defibit.io",
-                "https://bsc-dataseed3.bnbchain.org",
-                "https://bsc-dataseed1.ninicoin.io"
+                "https://bnb.electrum1.cipig.net:18655",
+                "https://bsc.api.pocket.network",
+                "https://bsc-dataseed.bnbchain.org",
+                "https://rpc-bsc.blockmachine.io",
+                "https://public-bsc-mainnet.fastnode.io",
+                "https://bsc-mainnet.public.blastapi.io",
+                "https://bsc-rpc.publicnode.com"
             ],
             "userpass": "'$userpass'"
         },
@@ -3229,10 +3232,13 @@
             "method": "enable",
             "swap_contract_address": "0xeDc5b89Fe1f0382F9E4316069971D90a0951DB31",
             "urls": [
-                "https://bsc1.cipig.net:18655",
-                "https://bsc-dataseed2.defibit.io",
-                "https://bsc-dataseed3.bnbchain.org",
-                "https://bsc-dataseed1.ninicoin.io"
+                "https://bnb.electrum1.cipig.net:18655",
+                "https://bsc.api.pocket.network",
+                "https://bsc-dataseed.bnbchain.org",
+                "https://rpc-bsc.blockmachine.io",
+                "https://public-bsc-mainnet.fastnode.io",
+                "https://bsc-mainnet.public.blastapi.io",
+                "https://bsc-rpc.publicnode.com"
             ],
             "userpass": "'$userpass'"
         },
@@ -3700,10 +3706,13 @@
             "method": "enable",
             "swap_contract_address": "0xeDc5b89Fe1f0382F9E4316069971D90a0951DB31",
             "urls": [
-                "https://bsc1.cipig.net:18655",
-                "https://bsc-dataseed2.defibit.io",
-                "https://bsc-dataseed3.bnbchain.org",
-                "https://bsc-dataseed1.ninicoin.io"
+                "https://bnb.electrum1.cipig.net:18655",
+                "https://bsc.api.pocket.network",
+                "https://bsc-dataseed.bnbchain.org",
+                "https://rpc-bsc.blockmachine.io",
+                "https://public-bsc-mainnet.fastnode.io",
+                "https://bsc-mainnet.public.blastapi.io",
+                "https://bsc-rpc.publicnode.com"
             ],
             "userpass": "'$userpass'"
         },
@@ -7185,7 +7194,8 @@
             "userpass": "'$userpass'"
         },
         "ARRR": {
-            "method": "task::enable_z_coin::init",
+            "method": "task::ena
+            ble_z_coin::init",
             "mmrpc": "2.0",
             "params": {
                 "activation_params": {
