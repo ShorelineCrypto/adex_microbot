@@ -7194,8 +7194,7 @@
             "userpass": "'$userpass'"
         },
         "ARRR": {
-            "method": "task::ena
-            ble_z_coin::init",
+            "method": "task::enable_z_coin::init",
             "mmrpc": "2.0",
             "params": {
                 "activation_params": {
